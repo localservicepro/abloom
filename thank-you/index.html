@@ -3,6 +3,7 @@
 <head>
 <!-- sales-brain:analytics -->
 <script>addEventListener('load',function(){try{if(!/\/(thank-?you|thanks)(\/|$)/i.test(location.pathname)||typeof gtag!=='function')return;var k='sb-lead:'+location.pathname+location.search;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');gtag('event','generate_lead',{page_path:location.pathname});}catch(e){}});</script>
+<script src="https://app.salesbrain.com.au/api/site-widgets/b8dd8fc5-f71c-476c-9283-743a0744f1a2" defer></script>
 <!-- /sales-brain:analytics -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -237,13 +238,13 @@
 <script src="/assets/js/main.js" defer></script>
 
 <script>
-/* Personalise the thank-you page from the submitted form fields (GET params). */
+/* Personalise the thank-you page from the URL params (?name= from the lead endpoint redirect). */
 (function () {
   'use strict';
   var params = new URLSearchParams(window.location.search);
   var get = function (k) { return (params.get(k) || '').trim(); };
 
-  var fullName = get('full_name');
+  var fullName = get('full_name') || get('name');
   var firstName = fullName.split(/\s+/)[0] || '';
   if (firstName) {
     var safeFirst = firstName.charAt(0).toUpperCase() + firstName.slice(1);
@@ -293,7 +294,5 @@
   }
 })();
 </script>
-<!-- GHL external tracking -->
-<script defer src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_9bf473d65ddc4747a317efd9ea236062"></script>
 </body>
 </html>

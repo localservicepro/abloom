@@ -3,6 +3,7 @@
 <head>
 <!-- sales-brain:analytics -->
 <script>addEventListener('load',function(){try{if(!/\/(thank-?you|thanks)(\/|$)/i.test(location.pathname)||typeof gtag!=='function')return;var k='sb-lead:'+location.pathname+location.search;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');gtag('event','generate_lead',{page_path:location.pathname});}catch(e){}});</script>
+<script src="https://app.salesbrain.com.au/api/site-widgets/b8dd8fc5-f71c-476c-9283-743a0744f1a2" defer></script>
 <!-- /sales-brain:analytics -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -413,7 +414,10 @@
   <div class="qm-backdrop" data-close-quote></div>
   <div class="qm-dialog" role="dialog" aria-modal="true" aria-label="Request a free quote">
     <button class="qm-close" type="button" data-close-quote aria-label="Close quote form"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <form class="quote-form js-quote" method="get" action="/thank-you/">
+    <form class="quote-form js-quote" method="post" action="https://app.salesbrain.com.au/api/lead/b8dd8fc5-f71c-476c-9283-743a0744f1a2" enctype="multipart/form-data">
+      <input type="hidden" name="source_page" value="/services/arborist-reports/">
+      <input type="hidden" name="redirect" value="https://www.abloomtreecare.com.au/thank-you/">
+      <div hidden aria-hidden="true"><label for="hp-url-1">Leave this empty</label><input id="hp-url-1" type="text" name="_hp_url" tabindex="-1" autocomplete="off"></div>
       <h3>Request a free quote</h3>
       <p class="qf-sub">We'll get back to you fast, usually the same day.</p>
       <div class="f-row">
@@ -453,7 +457,5 @@
   </div>
 </div>
 
-<!-- GHL external tracking -->
-<script defer src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_9bf473d65ddc4747a317efd9ea236062"></script>
 </body>
 </html>

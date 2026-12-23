@@ -3,6 +3,7 @@
 <head>
 <!-- sales-brain:analytics -->
 <script>addEventListener('load',function(){try{if(!/\/(thank-?you|thanks)(\/|$)/i.test(location.pathname)||typeof gtag!=='function')return;var k='sb-lead:'+location.pathname+location.search;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');gtag('event','generate_lead',{page_path:location.pathname});}catch(e){}});</script>
+<script src="https://app.salesbrain.com.au/api/site-widgets/b8dd8fc5-f71c-476c-9283-743a0744f1a2" defer></script>
 <!-- /sales-brain:analytics -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -163,7 +164,10 @@
       <p class="hero-sub">Fill in the form and we'll get back to you fast, usually the same day. Storm emergency? Ring 0423 838 689 any time.</p>
     </div>
     <div id="quote-form">
-      <form class="quote-form js-quote" method="get" action="/thank-you/" style="box-shadow:0 26px 64px rgba(20,49,31,.16)">
+      <form class="quote-form js-quote" method="post" action="https://app.salesbrain.com.au/api/lead/b8dd8fc5-f71c-476c-9283-743a0744f1a2" enctype="multipart/form-data" style="box-shadow:0 26px 64px rgba(20,49,31,.16)">
+      <input type="hidden" name="source_page" value="/contact/">
+      <input type="hidden" name="redirect" value="https://www.abloomtreecare.com.au/thank-you/">
+      <div hidden aria-hidden="true"><label for="hp-url-1">Leave this empty</label><input id="hp-url-1" type="text" name="_hp_url" tabindex="-1" autocomplete="off"></div>
       <h3>Request a free quote</h3>
       <p class="qf-sub">A few details and we'll take it from there.</p>
       <div class="f-row">
@@ -239,7 +243,7 @@
     </div>
     <!-- Quote form: fields are named to sync with GHL contact fields:
          full_name / email / phone / service_needed / property_address / property_size / job_notes.
-         Submits natively (GET) to /thank-you/ so the GHL tracking script captures the submission. -->
+         Posts (multipart) to the Sales Brain lead endpoint, which puts the lead into the CRM and redirects to /thank-you/. -->
     <div class="map-embed rv">
       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d833514.5333565068!2d149.26933664999999!3d-35.308065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x28bc9f54d0c9aba1%3A0xc48b5bca927fb1b5!2sAbloom%20Tree%20Care!5e0!3m2!1sen!2sph!4v1787225533503!5m2!1sen!2sph" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Abloom Tree Care service area on Google Maps"></iframe>
     </div>
@@ -306,7 +310,5 @@
 
 
 <script src="/assets/js/main.js" defer></script>
-<!-- GHL external tracking -->
-<script defer src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_9bf473d65ddc4747a317efd9ea236062"></script>
 </body>
 </html>

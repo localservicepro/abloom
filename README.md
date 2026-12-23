@@ -47,17 +47,17 @@ Other deliberate performance choices, in case they look odd:
 
 - **Fonts are self-hosted** in `assets/fonts/` (latin subset, variable woff2) and preloaded. Google Fonts cost a render-blocking third-party stylesheet plus two extra TLS handshakes.
 - **The homepage video is a click-to-play facade.** Nothing is requested from YouTube, and no third-party cookies are set, until the visitor presses play. Playback then uses `youtube-nocookie.com`. The poster is `assets/img/video-poster.webp`.
-- **The GHL tracking script is `defer`red** so it cannot block the parser. It still runs before `DOMContentLoaded`, which is what form-submission capture needs.
+- **Leads go through Sales Brain.** Every quote form posts (`multipart/form-data`) to `https://app.salesbrain.com.au/api/lead/b8dd8fc5-f71c-476c-9283-743a0744f1a2` with hidden `source_page`, `redirect` (`/thank-you/`) and the `_hp_url` honeypot. Sales Brain puts the lead into the CRM. The CRM external tracking script was removed (Dec 2026): do not add it back.
 - **Logos and service icons are sized for their slot** (190x86 and 96x96), not scaled-down large files.
 
-## Forms & GHL tracking
+## Forms & lead capture
 
-Quote forms (`/` + `/contact/`) are wired for GoHighLevel form-submission capture:
+Every quote form (inline on `/` and `/contact/`, and the pop-up on every other page) posts to Sales Brain:
 
-- Field `name` attributes map to GHL contact fields: `full_name`, `email`, `phone`, `service_needed`, `property_address`, `property_size`, `job_notes`.
-- Forms submit through the **native submit event** (no `preventDefault`) via GET to `/thank-you/`, which personalises itself from the submitted values and then cleans the URL.
-- The GHL external-tracking script (`link.msgsndr.com/js/external-tracking.js`, tracking id `tk_9bf473d65ddc4747a317efd9ea236062`) is included before `</body>` on every page.
-- In GHL: enable **Form Analytics** and **Form Submissions** in Settings, and create the custom fields `service_needed`, `property_address`, `property_size`, `job_notes` so they map onto the contact.
+- `method="post"`, `enctype="multipart/form-data"`, `action="https://app.salesbrain.com.au/api/lead/b8dd8fc5-f71c-476c-9283-743a0744f1a2"`.
+- Field names unchanged: `full_name`, `email`, `phone`, `service_needed`, `property_address`, `property_size`, `job_notes`, plus hidden `source_page` (the page path), `redirect` (`https://www.abloomtreecare.com.au/thank-you/`) and the `_hp_url` honeypot (hidden, never filled by people).
+- Sales Brain maps the fields into the client's GoHighLevel account (Lead Source and contact source set) and redirects to `/thank-you/?name=<first name>`, which greets by first name.
+- No GHL external-tracking script or form embed on any page: it was removed in Dec 2026 so each enquiry reaches the CRM once.
 
 ## Google reviews
 

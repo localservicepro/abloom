@@ -86,9 +86,9 @@
     });
   }
 
-  /* Quote forms submit natively (GET → /thank-you/) so the GHL
-     external-tracking script can capture the submission and sync the
-     contact. Do not preventDefault() the submit event here. */
+  /* Quote forms submit natively (multipart POST) to the Sales Brain lead
+     endpoint, which puts the lead into the CRM and redirects to
+     /thank-you/?name=<first name>. Do not preventDefault() the submit here. */
 
   /* Quote popup — any .js-open-quote trigger opens the modal.
      Without JS (or on pages without the modal) triggers fall back to
